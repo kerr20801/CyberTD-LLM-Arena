@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shadow Spire — 殺戮尖塔風卡牌肉鴿</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- 頂部狀態列 -->
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <defs>
+            <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd984"/><stop offset="1" stop-color="#b8860b"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 54 L32 6 L52 54 Z" fill="url(#tg)" stroke="#3b2a12" stroke-width="3"/>
+          <circle cx="32" cy="30" r="5" fill="#1b1620"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Shadow Spire</h1>
+        <p class="sub">殺戮尖塔・暗黑奇幻卡牌肉鴿</p>
+      </div>
+    </div>
+    <div id="progressWrap" class="progress-wrap">
+      <div id="progressMap" class="progress-map" aria-label="進度地圖"></div>
+      <div id="stageLabel" class="stage-label">第 1 層・普通戰</div>
+    </div>
+    <div class="top-actions">
+      <div class="gold-pill" id="goldPill" title="金幣"><span class="coin"></span><span id="goldVal">0</span></div>
+      <button id="muteBtn" class="icon-btn" title="靜音 (M)">🔊</button>
+    </div>
+  </header>
+
+  <!-- 戰鬥舞台 -->
+  <main id="stage">
+    <section class="hero-panel">
+      <div id="heroSprite" class="sprite hero"></div>
+      <div class="hero-info">
+        <div class="hero-name">暗裔冒險者</div>
+        <div class="hp-row">
+          <span class="hp-bar"><span id="heroHpFill"></span></span>
+          <span id="heroHpText" class="hp-text">30 / 30</span>
+        </div>
+        <div class="hero-stats">
+          <span id="heroBlock" class="stat-chip block">🛡 0</span>
+          <span id="heroStrength" class="stat-chip strength">⚔ 0</span>
+          <span id="heroEnergy" class="stat-chip energy">✦ 3</span>
+        </div>
+        <div id="heroBuffs" class="buffs"></div>
+      </div>
+    </section>
+
+    <div class="divider-rune" aria-hidden="true">✦</div>
+
+    <section class="enemy-panel">
+      <div id="intentBadge" class="intent-badge">⚔️ 8</div>
+      <div id="enemySprite" class="sprite enemy" aria-label="敵人"></div>
+      <div class="enemy-name" id="enemyName">影小鬼</div>
+      <div class="enemy-hp-bar"><span id="enemyHpFill"></span></div>
+      <div id="enemyHpText" class="enemy-hp-text">24 / 24</div>
+      <div id="enemyBuffs" class="buffs"></div>
+    </section>
+  </main>
+
+  <div class="piles-bar">
+    <button id="drawPile" class="pile" title="查看抽牌堆"><span class="pile-ico draw"></span>抽牌<span id="drawCount" class="cnt">0</span></button>
+    <button id="discardPile" class="pile" title="查看棄牌堆"><span class="pile-ico discard"></span>棄牌<span id="discardCount" class="cnt">0</span></button>
+    <button id="exhaustPile" class="pile" title="查看消耗堆"><span class="pile-ico exhaust"></span>消耗<span id="exhaustCount" class="cnt">0</span></button>
+    <button id="endTurnBtn" class="end-turn">結束回合</button>
+  </div>
+
+  <div id="hand" class="hand" aria-label="手牌"></div>
+
+  <footer id="logBar" class="log-bar">點擊 / 拖曳卡牌出牌；點 pile 可檢視卡牌；按 M 切換靜音。</footer>
+</div>
+
+<!-- 通用彈窗 -->
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2 id="modalTitle">事件</h2>
+    <p id="modalDesc" class="modal-desc"></p>
+    <div id="rewardCards" class="reward-cards hidden"></div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalActions" class="modal-actions">
+      <button id="modalOkBtn" class="btn-gold">好的</button>
+    </div>
+  </div>
+</div>
+
+<!-- 結束畫面 -->
+<div id="endOverlay" class="end-overlay hidden">
+  <div class="end-card">
+    <div id="endMark" class="end-mark">⚔</div>
+    <h2 id="endTitle">擊敗暗影龍王！</h2>
+    <p id="endStats" class="end-stats"></p>
+    <button id="restartBtn" class="btn-gold">再戰一局</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
