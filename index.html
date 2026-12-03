@@ -183,23 +183,44 @@
     </article>
 
     <!-- 04 -->
-    <article class="card soon">
+    <article class="card winner">
       <div>
         <div class="top-row">
           <span class="num">ENTRY 04</span>
-          <span class="badge gray">🗓️ 即將加入</span>
+          <span class="badge gold">🏆 綜合第一 · 180B MoE</span>
         </div>
-        <h2>Qwen3.8-Flash-Next</h2>
-        <div class="model-id">GSQ-RCO-abliterated IQ3_XXS (76 GB · RTX 4070 12G)</div>
+        <h2>Qwen3.8-Flash-Next (IQ2_XS)</h2>
+        <div class="model-id">Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS (63.4 GB · 180B MoE)</div>
         <ul class="specs">
-          <li>引擎：Strata（深度思考 `xhigh`）</li>
-          <li>預定環境：家用 RTX 4070 12GB + 64GB RAM</li>
+          <li>引擎：Strata 0.1.70（RTX 4070 12G + 64GB RAM，~65 tok/s）</li>
+          <li>產出：64.3 KB（<code>game.js</code> 55.2 KB，修 1 輪 Bug 後通過）</li>
+          <li>特點：機房元件與遊戲系統最細膩、整體完整度最高</li>
         </ul>
         <div class="verdict">
-          待實測上傳，與 02 去審版 Inkling-2-Mini 展開巔峰對決。
+          <strong>實玩評語：</strong>視覺風格略遜 02 去審版 Inkling，但<strong>細節深度與整體綜合表現目前第一</strong>！（需將 Pi `maxTokens` 調高至 32K 避免截斷）
         </div>
       </div>
-      <a class="btn disabled" href="#">⏳ 實測準備中</a>
+      <a class="btn" href="./04_qwen3.8-flash-next/index.html">▶ 立即試玩 04 Qwen3.8 180B</a>
+    </article>
+
+    <!-- 05 -->
+    <article class="card soon">
+      <div>
+        <div class="top-row">
+          <span class="num">ENTRY 05</span>
+          <span class="badge gray">🗓️ 即將加入 · GB10</span>
+        </div>
+        <h2>Qwen3.8-Flash-Next (NVFP4)</h2>
+        <div class="model-id">nvidia/Qwen3.8-Flash-Next-FP4-Local (102 GB · Blackwell FP4)</div>
+        <ul class="specs">
+          <li>格式：NVIDIA 官方原訓 NVFP4（Safetensors）</li>
+          <li>預定環境：NVIDIA DGX Spark（GB10 128GB 統一記憶體）</li>
+        </ul>
+        <div class="verdict">
+          純地端終極組：檢驗 128GB GB10 原生 FP4 滿血 180B 與消費級低位元量化的實戰差距。
+        </div>
+      </div>
+      <a class="btn disabled" href="#">⏳ GB10 實測準備中</a>
     </article>
   </section>
 
