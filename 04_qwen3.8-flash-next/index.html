@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Defense TD · 2.5D 資安機房塔防</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="hud">
+    <div class="hud-group">
+      <div class="stat"><span class="k">金幣</span><span class="v" id="goldValue">300</span></div>
+      <div class="stat"><span class="k">安全等級</span><span class="v" id="livesValue">25</span></div>
+      <div class="stat"><span class="k">波次</span><span class="v" id="waveValue">0 / 10</span></div>
+      <div class="stat"><span class="k">狀態</span><span class="v" id="waveTimer">選圖</span></div>
+      <button id="btnNextWave" class="btn amber" disabled>提前出兵（+金幣）</button>
+    </div>
+    <div class="hud-group right">
+      <div class="stat"><span class="k">FPS</span><span class="v" id="fpsValue">60</span></div>
+      <button id="btnSpeed1" class="btn seg active">1×</button>
+      <button id="btnSpeed2" class="btn seg">2×</button>
+      <button id="btnPause" class="btn seg">暫停</button>
+      <button id="btnMute" class="btn seg">音效：開</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="gameCanvas" width="992" height="608"></canvas>
+
+    <!-- 地圖選單 -->
+    <div id="mapSelect">
+      <h2 id="mapTitle">Cyber Defense TD · 選擇機房配置</h2>
+      <p class="sub">2.5D 斜俯視角 · 10 波 · 4 種防禦塔 · EMP 大招</p>
+      <button id="btnMap1" class="mapcard">
+        <b>地圖一：經典 S 型機房通道</b>
+        <span>單入口長通道，轉角多，適合 AOE 飛彈塔卡口。</span>
+      </button>
+      <button id="btnMap2" class="mapcard">
+        <b>地圖二：雙入口匯流機房</b>
+        <span>左右雙通路在匯流口合併，SIEM 雷達coverage 更關鍵。</span>
+      </button>
+      <p class="hint">操作：點擊空地建塔 · 點塔升級/出售 · E 施放 EMP · 空白鍵提前出兵 · P 暫停</p>
+    </div>
+
+    <!-- 建塔 / 升級選單 -->
+    <div id="panel" class="hidden">
+      <div id="panelTitle">空地</div>
+      <div id="panelStats"></div>
+      <div id="buildBtns">
+        <button id="bt0" class="bb"><b>防火牆塔</b><span id="cost0">60</span></button>
+        <button id="bt1" class="bb"><b>WAF 雷射塔</b><span id="cost1">80</span></button>
+        <button id="bt2" class="bb"><b>EDR 飛彈塔</b><span id="cost2">110</span></button>
+        <button id="bt3" class="bb"><b>SIEM 雷達塔</b><span id="cost3">90</span></button>
+      </div>
+      <div id="towerBtns" class="hidden">
+        <button id="btnUpgrade" class="btn amber" disabled>升級</button>
+        <button id="btnSell" class="btn">出售</button>
+      </div>
+      <button id="btnClosePanel" class="btn tiny">關閉</button>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <!-- 結果 -->
+    <div id="result" class="hidden">
+      <h2 id="resultTitle">防禦成功</h2>
+      <p id="resultDesc"></p>
+      <button id="btnRestart" class="btn amber">重新遊玩這張地圖</button>
+    </div>
+
+    <!-- 右下角大招 -->
+    <div id="empDock">
+      <button id="btnEmp" class="btn emp" disabled>EMP 全網冷凍炸彈</button>
+      <div id="empBarWrap"><div id="empBarFill"></div></div>
+      <div id="empText">就緒</div>
+    </div>
+  </div>
+
+  <div id="legend">
+    <div class="lg">
+      <b>防禦塔</b>
+      <span class="chip c-fire">防火牆塔：範圍減速 + 持續低傷害</span>
+      <span class="chip c-waf">WAF 雷射：高射速點射、高暴擊</span>
+      <span class="chip c-edr">EDR 飛彈：遠程 AOE 爆炸清怪潮</span>
+      <span class="chip c-siem">SIEM 雷達：攻速光環 + 反隐形</span>
+    </div>
+    <div class="lg">
+      <b>威脅</b>
+      <span class="chip">爬蟲小兵（快）</span>
+      <span class="chip">勒索病毒重裝兵（高血高甲）</span>
+      <span class="chip">0-Day 隱形怪（需 SIEM 照出）</span>
+      <span class="chip">APT 魔王（第 5 / 10 波）</span>
+    </div>
+  </div>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>
