@@ -1,6 +1,6 @@
 # CyberTD LLM Arena — 純地端 AI 模型實戰競技場
 
-本專案使用**完全相同的 Prompt 規格書**，針對不同本地開源模型（包含「原廠對齊版 vs 去審查版」）與雲端基準，從零實作同一款 **「2.5D 俯視角資安機房塔防（Cyber Defense TD）」** HTML5 遊戲，所有版本皆可直接在瀏覽器點開試玩與肉眼對比。
+本專案使用**完全相同的 Prompt 規格書**，針對不同純地端開源模型（涵蓋「原廠對齊 vs 去審查」、「8G 顯卡 vs 12G+64G vs 128G GB10 原生 FP4」），從零實作同一款 **「2.5D 俯視角資安機房塔防（Cyber Defense TD）」** HTML5 遊戲，所有版本皆可直接在瀏覽器點開試玩與肉眼對比。
 
 ---
 
@@ -11,8 +11,8 @@
 | 01 | `01_inkling2-mini-official/` | `Inkling-2-Mini-UD-Q4_K_M` (15.5GB) | 原廠對齊 | RTX 3060 Ti 8G + Strata + Pi | 62.6 KB | ✅ | ✅ 自動接續流暢、細節豐富 |
 | 02 | `02_inkling2-mini-abliterated/` | `Inkling-2-Mini-abliterated-Mix-16G` (14.6GB) | 去審查版 | RTX 3060 Ti 8G + Strata + Pi | 48.3 KB | ✅ | ✅ **2.5D 更立體、難度設計更優**（需手動按下一關） |
 | 03 | `03_qwen3-coder-30b/` | `Qwen3-Coder-30B-A3B-Instruct` (17.3GB) | 非思考寫碼版 | RTX 3060 Ti 8G + llama-server + Pi | 37.3 KB | ✅ | ❌ **7 分鐘極速寫完但畫面與手感慘輸**（適合局部改碼，不適合從零創作遊戲） |
-| 04 | `04_qwen3.8-flash-next/` | `Qwen3.8-Flash-Next` (IQ3_XXS / IQ4_XS) | 去審查版 | RTX 4070 12G + 64GB RAM + Strata | — | — | 🗓️ 待補 |
-| 05 | `05_cloud-baseline/` | Cloud Flagship Baseline | 雲端對照組 | Cloud | — | — | 🗓️ 待補 |
+| 04 | `04_qwen3.8-flash-next/` | `Qwen3.8-Flash-Next` (`IQ2_XS`, 180B MoE) | 原廠 2-bit GGUF | RTX 4070 12G + 64GB RAM + Strata + Pi | 64.3 KB | ✅ (修 1 輪) | 🏆 **細節最細膩、整體綜合目前第一**（畫面風格略遜 02 Inkling） |
+| 05 | `05_qwen3.8-nvfp4-gb10/` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` (102 GB) | 180B 原生 NVFP4 | DGX Spark (GB10 128GB) | — | — | 🗓️ 待補 |
 
 ---
 
