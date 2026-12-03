@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Defense TD — 2.5D 資安機房塔防</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">🛡️ Cyber Defense TD</div>
+    <div id="hud">
+      <div class="stat" title="金幣">🪙 <span id="hud-gold">0</span></div>
+      <div class="stat" title="波次">🌊 <span id="hud-wave">0/10</span></div>
+      <div class="stat" title="生命">❤️ <span id="hud-lives">20</span></div>
+      <div class="stat" title="擊殺">💀 <span id="hud-kills">0</span></div>
+    </div>
+    <div id="top-controls">
+      <button id="btn-speed" class="ctl" title="倍速">1x</button>
+      <button id="btn-pause" class="ctl" title="暫停">⏸</button>
+      <button id="btn-mute" class="ctl" title="靜音">🔊</button>
+      <button id="btn-restart" class="ctl" title="重新開始">⟳</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="gameCanvas" width="960" height="600"></canvas>
+    <div id="wave-banner"></div>
+    <div id="toast"></div>
+  </main>
+
+  <footer id="dock">
+    <div id="build-menu">
+      <button class="build-btn" id="btn-build-firewall" data-type="firewall">
+        <span class="b-ico">🛡️</span><span class="b-name">防火牆</span><span class="b-cost" id="cost-firewall">🪙 60</span>
+      </button>
+      <button class="build-btn" id="btn-build-waf" data-type="waf">
+        <span class="b-ico">⚡</span><span class="b-name">WAF 雷射</span><span class="b-cost" id="cost-waf">🪙 90</span>
+      </button>
+      <button class="build-btn" id="btn-build-edr" data-type="edr">
+        <span class="b-ico">🚀</span><span class="b-name">EDR 飛彈</span><span class="b-cost" id="cost-edr">🪙 140</span>
+      </button>
+      <button class="build-btn" id="btn-build-siem" data-type="siem">
+        <span class="b-ico">📡</span><span class="b-name">SIEM 雷達</span><span class="b-cost" id="cost-siem">🪙 110</span>
+      </button>
+    </div>
+    <div id="wave-controls">
+      <button id="btn-start">▶ 開始波次</button>
+      <button id="btn-warp" title="立即出兵，賺取額外金幣">⚡ 提前出兵 <span id="warp-gold">+25</span></button>
+    </div>
+    <button id="btn-emp" title="EMP 全網冷凍炸彈：全場敵人定身 3 秒並造成範圍傷害">
+      <span class="emp-ico">💥</span><span class="emp-label">EMP 冷凍</span><span id="emp-cd"></span>
+    </button>
+  </footer>
+
+  <div id="tower-panel" class="hidden">
+    <div class="tp-head"><span id="tower-name">塔</span><span id="tower-level">Lv.1</span><button id="btn-close" class="tp-close">✕</button></div>
+    <div id="tower-stats">—</div>
+    <div class="tp-row">
+      <button id="btn-upgrade">升級 <span id="upgrade-cost">🪙 0</span></button>
+      <button id="btn-sell">出售 <span id="sell-value">🪙 0</span></button>
+    </div>
+  </div>
+
+  <div id="start-overlay">
+    <div class="panel">
+      <h1>🛡️ Cyber Defense TD</h1>
+      <p class="sub">2.5D 俯視角資安機房塔防</p>
+      <div class="map-select">
+        <button id="map-btn-1" class="map-btn selected">🗺️ 地圖一<br><small>經典 S 型機房通道</small></button>
+        <button id="map-btn-2" class="map-btn">🗺️ 地圖二<br><small>雙入口匯流機房</small></button>
+      </div>
+      <button id="btn-play">▶ 開始防衛</button>
+      <div class="help">
+        <p>🔹 點擊空地建塔（防火牆＝減速＋低傷／WAF＝射速暴擊／EDR＝AOE 飛彈／SIEM＝攻速強化＋照出隱形怪）</p>
+        <p>🔹 點擊塔可升級 Lv1~3 或出售；隱形 0-Day 怪只有 SIEM 雷達照得出來</p>
+        <p>🔹 右下角 EMP 會全場定身 3 秒，注意冷卻</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="hidden">
+    <div class="panel">
+      <h1 id="end-title">勝利！</h1>
+      <p class="sub" id="end-sub">機房守住了。</p>
+      <button id="btn-again">🔄 再戰一次</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Defense TD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div id="uiOverlay">
+            <div id="statsPanel">
+                <div id="gold">💰: <span id="goldAmount">500</span></div>
+                <div id="lives">❤️: <span id="livesAmount">20</span></div>
+                <div id="wave">⚔️: <span id="waveNumber">1</span>/10</div>
+            </div>
+            
+            <div id="towerMenu">
+                <div class="towerOption" data-type="firewall">
+                    <div class="towerIcon" style="background-color: #4A90E2;">🛡️</div>
+                    <div class="towerName">防火牆塔</div>
+                    <div class="towerCost">50</div>
+                </div>
+                <div class="towerOption" data-type="waf">
+                    <div class="towerIcon" style="background-color: #50C878;">⚡</div>
+                    <div class="towerName">WAF 雷射塔</div>
+                    <div class="towerCost">75</div>
+                </div>
+                <div class="towerOption" data-type="edr">
+                    <div class="towerIcon" style="background-color: #FF6347;">💥</div>
+                    <div class="towerName">EDR 飛彈塔</div>
+                    <div class="towerCost">100</div>
+                </div>
+                <div class="towerOption" data-type="siem">
+                    <div class="towerIcon" style="background-color: #9370DB;">👁️</div>
+                    <div class="towerName">SIEM 雷達塔</div>
+                    <div class="towerCost">125</div>
+                </div>
+            </div>
+            
+            <div id="controlsPanel">
+                <button id="speedButton">2x</button>
+                <button id="pauseButton">⏸️</button>
+                <button id="muteButton">🔇</button>
+                <button id="empButton">⚡ EMP炸彈</button>
+            </div>
+            
+            <div id="mapSelect">
+                <button id="map1" class="mapButton active">地圖一：經典S型</button>
+                <button id="map2" class="mapButton">地圖二：雙入口</button>
+            </div>
+            
+            <div id="towerInfo">
+                <div id="towerNameDisplay"></div>
+                <div id="towerLevelDisplay">Lv: <span id="towerLevel">1</span></div>
+                <div id="towerUpgradeCost">升級: <span id="upgradeCost">0</span></div>
+                <button id="upgradeButton">升級</button>
+                <button id="sellButton">出售</button>
+            </div>
+            
+            <div id="messagePanel">
+                <div id="messageText"></div>
+            </div>
+        </div>
+        
+        <script src="game.js"></script>
+    </div>
+</body>
+</html>
