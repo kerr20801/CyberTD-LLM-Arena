@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Defense TD - 資安機房塔防</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="640"></canvas>
+
+  <!-- 右上 HUD -->
+  <div id="hud">
+    <span class="stat" id="hudMoney">💰 0</span>
+    <span class="stat" id="hudLives">❤ 0</span>
+    <span class="stat" id="hudWave">波次 0/10</span>
+    <button class="hbtn" id="btnSpeed">1x</button>
+    <button class="hbtn" id="btnPause">⏸</button>
+    <button class="hbtn" id="btnMute">🔊</button>
+  </div>
+
+  <!-- 左下波次資訊 -->
+  <div id="waveBox">
+    <span id="waveInfo">準備中...</span>
+    <button id="btnEarly" class="hidden">提前出擊</button>
+  </div>
+
+  <!-- 右下大招 -->
+  <button id="btnEmp">
+    <span class="empName">⚡ EMP 全網冷凍炸彈</span>
+    <span id="empCd"></span>
+  </button>
+
+  <!-- 建塔選單 -->
+  <div id="buildMenu" class="hidden">
+    <div class="bmTitle">建造防禦塔</div>
+    <button class="bmBtn" data-t="firewall"><i style="background:#4fc3f7"></i>防火牆 <b>$80</b></button>
+    <button class="bmBtn" data-t="waf"><i style="background:#00e5ff"></i>WAF 雷射 <b>$100</b></button>
+    <button class="bmBtn" data-t="edr"><i style="background:#ff7043"></i>EDR 飛彈 <b>$150</b></button>
+    <button class="bmBtn" data-t="siem"><i style="background:#b388ff"></i>SIEM 雷達 <b>$120</b></button>
+    <button class="bmClose" id="bmClose">✕</button>
+  </div>
+
+  <!-- 已建塔面板 -->
+  <div id="towerPanel" class="hidden">
+    <div class="bmTitle" id="tpName">防禦塔</div>
+    <div id="tpStats"></div>
+    <div class="tpRow">
+      <button id="btnUpgrade">升級</button>
+      <button id="btnSell">出售</button>
+      <button id="tpClose">✕</button>
+    </div>
+  </div>
+
+  <!-- 開場地圖選擇 -->
+  <div id="overlayStart">
+    <h1>⛨ Cyber Defense TD</h1>
+    <p class="sub">2.5D 資安機房塔防 — 選擇你的機房地圖</p>
+    <div class="mapRow">
+      <button class="mapBtn" data-map="0">
+        <span class="mapT">地圖一</span>
+        <span class="mapD">經典 S 型機房通道</span>
+      </button>
+      <button class="mapBtn" data-map="1">
+        <span class="mapT">地圖二</span>
+        <span class="mapD">雙入口匯流機房</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 結算畫面 -->
+  <div id="overlayEnd" class="hidden">
+    <h1 id="endTitle"></h1>
+    <p class="sub" id="endMsg"></p>
+    <button id="btnRestart">重新開始</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

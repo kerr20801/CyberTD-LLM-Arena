@@ -13,6 +13,7 @@
 | 03 | `03_qwen3-coder-30b/` | `Qwen3-Coder-30B-A3B-Instruct` (17.3GB) | 非思考寫碼版 | RTX 3060 Ti 8G + llama-server + Pi | 37.3 KB | ✅ | ❌ **7 分鐘極速寫完但畫面與手感慘輸**（適合局部改碼，不適合從零創作遊戲） |
 | 04 | `04_qwen3.8-flash-next/` | `Qwen3.8-Flash-Next` (`IQ2_XS`, 180B MoE) | 原廠 2-bit GGUF | RTX 4070 12G + 64GB RAM + Strata + Pi | 64.3 KB | ✅ (修 1 輪) | 🏆 **細節最細膩、整體綜合目前第一**（畫面風格略遜 02 Inkling） |
 | 05 | `05_qwen3.8-flash-next/` | `qwen3.8-flash-next` (DGX GB10 × 2) | 雙節點 vLLM (關思考) | DGX Spark GB10 × 2 (TP=2, 128K) + Pi | 60.9 KB | ✅ | ✨ **地圖較精巧但畫面細節最細膩、整體表現極佳** |
+| 06 | `06_qwen4-35b-a3b/` | `Qwen4-35B-A3B` (`UD-Q4_K_XL`, 36.2GB) | Qwen4 35B MoE (思考) | RTX 3060 Ti 8G + llama-server + Pi | 47.9 KB | ✅ | ⚡ **8G 單卡新霸主！微幅勝過 02 Inkling 去審版**（小缺點：塔外觀較相似） |
 
 ---
 
