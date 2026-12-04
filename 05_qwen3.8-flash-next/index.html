@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Defense TD - 資安機房塔防</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 主選單 ============ -->
+  <div id="menu" class="overlay">
+    <div class="menu-box">
+      <h1>CYBER DEFENSE <span>TD</span></h1>
+      <p class="subtitle">2.5D 資安機房塔防 ・ 抵擋 10 波網路攻擊，守護資料中心！</p>
+      <div class="map-cards">
+        <button id="btnMap1" class="map-card">
+          <div class="map-thumb thumb1"></div>
+          <div class="map-name">地圖一・S 型機房通道</div>
+          <div class="map-desc">經典單入口蛇形通道</div>
+        </button>
+        <button id="btnMap2" class="map-card">
+          <div class="map-thumb thumb2"></div>
+          <div class="map-name">地圖二・雙入口匯流</div>
+          <div class="map-desc">兩路來敵，中段匯流防守</div>
+        </button>
+      </div>
+      <div class="menu-tips">
+        🔹 點空地建塔、點塔升級/出售 &nbsp; 🔹 SIEM 可照出 0-Day 隱形怪<br>
+        🔹 第 5 / 10 波有巨型 APT 魔王 &nbsp; 🔹 右下角 EMP 全網冷凍炸彈
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 遊戲畫面 ============ -->
+  <div id="hud">
+    <div class="hud-left">
+      <span class="hud-chip gold-chip">💰 <b id="uiGold">0</b></span>
+      <span class="hud-chip lives-chip">🛡️ <b id="uiLives">0</b></span>
+      <span class="hud-chip wave-chip">🌊 <b id="uiWave">-</b></span>
+    </div>
+    <div class="hud-right">
+      <button id="btnEarly" class="hud-btn early">⚡ 提前出兵</button>
+      <button id="btnSpeed" class="hud-btn">1x</button>
+      <button id="btnPause" class="hud-btn">⏸</button>
+      <button id="btnMute" class="hud-btn">🔊</button>
+      <button id="btnBack" class="hud-btn">☰ 選單</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- 建塔面板 -->
+    <div id="buildPanel" class="popup" style="display:none">
+      <div class="popup-title">🔧 建置防禦塔 <span id="btnBuildClose" class="popup-x">✕</span></div>
+      <button class="build-btn" data-tower="fw"><i class="sw" style="background:#5ec8ff"></i>防火牆塔 <s>$70</s><em>範圍減速＋持續傷害</em></button>
+      <button class="build-btn" data-tower="waf"><i class="sw" style="background:#2ff3e0"></i>WAF 雷射塔 <s>$100</s><em>高射速・高暴擊</em></button>
+      <button class="build-btn" data-tower="edr"><i class="sw" style="background:#ff8b3d"></i>EDR 飛彈塔 <s>$140</s><em>遠程範圍爆炸</em></button>
+      <button class="build-btn" data-tower="siem"><i class="sw" style="background:#b06bff"></i>SIEM 雷達塔 <s>$110</s><em>攻速光環＋反隱形</em></button>
+    </div>
+
+    <!-- 升級/出售面板 -->
+    <div id="towerPanel" class="popup" style="display:none">
+      <div class="popup-title"><span id="towerName">塔</span> <b id="towerLv">Lv.1</b> <span id="btnTowerClose" class="popup-x">✕</span></div>
+      <div id="towerStat" class="tower-stat"></div>
+      <div class="popup-row">
+        <button id="btnUpgrade" class="act-btn upg">⬆ 升級</button>
+        <button id="btnSell" class="act-btn sell">💸 出售</button>
+      </div>
+    </div>
+
+    <!-- EMP 大招 -->
+    <div id="empWrap">
+      <button id="btnEmp" title="全場敵人定身 3 秒並造成範圍傷害">
+        <span class="emp-icon">⚡</span>
+        <span class="emp-label">EMP 全網冷凍</span>
+        <div id="empCdMask"></div>
+        <div id="empCdText"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ 結果畫面 ============ -->
+  <div id="result" class="overlay" style="display:none">
+    <div class="menu-box result-box">
+      <h1 id="resultTitle">結果</h1>
+      <p id="resultDesc" class="subtitle"></p>
+      <div class="popup-row center-row">
+        <button id="btnRetry" class="act-btn upg big">🔄 重玩本關</button>
+        <button id="btnMenu" class="act-btn sell big">☰ 返回選單</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>

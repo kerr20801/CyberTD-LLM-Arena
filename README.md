@@ -12,7 +12,7 @@
 | 02 | `02_inkling2-mini-abliterated/` | `Inkling-2-Mini-abliterated-Mix-16G` (14.6GB) | 去審查版 | RTX 3060 Ti 8G + Strata + Pi | 48.3 KB | ✅ | ✅ **2.5D 更立體、難度設計更優**（需手動按下一關） |
 | 03 | `03_qwen3-coder-30b/` | `Qwen3-Coder-30B-A3B-Instruct` (17.3GB) | 非思考寫碼版 | RTX 3060 Ti 8G + llama-server + Pi | 37.3 KB | ✅ | ❌ **7 分鐘極速寫完但畫面與手感慘輸**（適合局部改碼，不適合從零創作遊戲） |
 | 04 | `04_qwen3.8-flash-next/` | `Qwen3.8-Flash-Next` (`IQ2_XS`, 180B MoE) | 原廠 2-bit GGUF | RTX 4070 12G + 64GB RAM + Strata + Pi | 64.3 KB | ✅ (修 1 輪) | 🏆 **細節最細膩、整體綜合目前第一**（畫面風格略遜 02 Inkling） |
-| 05 | `05_qwen3.8-nvfp4-gb10/` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` (102 GB) | 180B 原生 NVFP4 | DGX Spark (GB10 128GB) | — | — | 🗓️ 待補 |
+| 05 | `05_qwen3.8-flash-next/` | `qwen3.8-flash-next` (DGX GB10 × 2) | 雙節點 vLLM (關思考) | DGX Spark GB10 × 2 (TP=2, 128K) + Pi | 60.9 KB | ✅ | ✨ **地圖較精巧但畫面細節最細膩、整體表現極佳** |
 
 ---
 

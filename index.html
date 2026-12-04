@@ -204,23 +204,24 @@
     </article>
 
     <!-- 05 -->
-    <article class="card soon">
+    <article class="card winner">
       <div>
         <div class="top-row">
           <span class="num">ENTRY 05</span>
-          <span class="badge gray">🗓️ 即將加入 · GB10</span>
+          <span class="badge gold">✨ 畫面最細膩 · DGX GB10</span>
         </div>
-        <h2>Qwen3.8-Flash-Next (NVFP4)</h2>
-        <div class="model-id">nvidia/Qwen3.8-Flash-Next-FP4-Local (102 GB · Blackwell FP4)</div>
+        <h2>Qwen3.8-Flash-Next (DGX vLLM)</h2>
+        <div class="model-id">qwen3.8-flash-next (DGX Spark GB10 × 2 · TP=2 · 128K)</div>
         <ul class="specs">
-          <li>格式：NVIDIA 官方原訓 NVFP4（Safetensors）</li>
-          <li>預定環境：NVIDIA DGX Spark（GB10 128GB 統一記憶體）</li>
+          <li>引擎：vLLM 128K（雙節點 TP=2，<code>enable_thinking: false</code>）</li>
+          <li>產出：60.9 KB（<code>game.js</code> 50.3 KB，一次語法過關）</li>
+          <li>特點：高精度模型在 2.5D 細節刻畫上最為精細</li>
         </ul>
         <div class="verdict">
-          純地端終極組：檢驗 128GB GB10 原生 FP4 滿血 180B 與消費級低位元量化的實戰差距。
+          <strong>實玩評語：</strong>地圖比例較精巧，但<strong>整體畫面看起來最細膩、完成度極高</strong>！
         </div>
       </div>
-      <a class="btn disabled" href="#">⏳ GB10 實測準備中</a>
+      <a class="btn" href="./05_qwen3.8-flash-next/index.html">▶ 立即試玩 05 DGX GB10 版</a>
     </article>
 
     <!-- BONUS -->
