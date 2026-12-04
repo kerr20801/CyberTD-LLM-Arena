@@ -1,0 +1,105 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#05080f; color:#cfe8ff; font-family:"Microsoft JhengHei","Segoe UI",sans-serif;
+  display:flex; justify-content:center; align-items:center; min-height:100vh;
+}
+#wrap { position:relative; width:960px; height:640px; }
+#game {
+  display:block; background:#0b1220; border:1px solid #16324f; border-radius:8px;
+  box-shadow:0 0 40px rgba(0,229,255,.12);
+}
+.hidden { display:none !important; }
+
+/* HUD */
+#hud {
+  position:absolute; top:10px; right:10px; display:flex; gap:8px; align-items:center;
+}
+.stat {
+  background:rgba(8,20,36,.85); border:1px solid #1e4a6e; border-radius:6px;
+  padding:5px 10px; font-size:14px; font-weight:bold; color:#aef;
+}
+.hbtn {
+  background:rgba(8,20,36,.85); border:1px solid #1e4a6e; border-radius:6px;
+  color:#aef; font-size:14px; padding:5px 10px; cursor:pointer;
+}
+.hbtn:hover, .hbtn.on { background:#0e3a5c; border-color:#00e5ff; }
+
+/* 波次資訊 */
+#waveBox {
+  position:absolute; left:10px; bottom:10px; display:flex; gap:8px; align-items:center;
+}
+#waveInfo {
+  background:rgba(8,20,36,.85); border:1px solid #1e4a6e; border-radius:6px;
+  padding:6px 12px; font-size:14px; color:#9fd8ff;
+}
+#btnEarly {
+  background:#0a3d2e; border:1px solid #2ee6a6; color:#7dffc9; border-radius:6px;
+  padding:6px 12px; font-size:14px; cursor:pointer; font-weight:bold;
+}
+#btnEarly:hover { background:#12604a; }
+
+/* EMP 大招 */
+#btnEmp {
+  position:absolute; right:12px; bottom:12px; width:170px; height:64px;
+  background:radial-gradient(circle at 50% 30%, #123a6e, #071828);
+  border:2px solid #29b6ff; border-radius:10px; color:#9fe6ff; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-size:13px; font-weight:bold; overflow:hidden;
+}
+#btnEmp:hover { border-color:#8ff; box-shadow:0 0 14px rgba(41,182,255,.5); }
+#btnEmp.cooling { filter:grayscale(.8) brightness(.6); cursor:not-allowed; }
+#empCd { font-size:16px; color:#ffd54f; }
+
+/* 建塔選單 / 塔面板 */
+#buildMenu, #towerPanel {
+  position:absolute; width:190px; background:rgba(6,16,30,.95);
+  border:1px solid #2a6ea0; border-radius:8px; padding:8px; z-index:10;
+  box-shadow:0 4px 20px rgba(0,0,0,.6);
+}
+.bmTitle { font-size:14px; font-weight:bold; color:#7fdcff; margin-bottom:6px; text-align:center; }
+.bmBtn {
+  display:flex; align-items:center; gap:8px; width:100%; margin:4px 0;
+  background:#0b2238; border:1px solid #1e4a6e; border-radius:6px; color:#cfe8ff;
+  padding:7px 8px; font-size:13px; cursor:pointer;
+}
+.bmBtn:hover { background:#124066; border-color:#00e5ff; }
+.bmBtn b { margin-left:auto; color:#ffd54f; }
+.bmBtn i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+.bmClose {
+  position:absolute; top:4px; right:6px; background:none; border:none;
+  color:#7fa8c8; cursor:pointer; font-size:13px;
+}
+#tpStats { font-size:12px; color:#9fd8ff; line-height:1.6; margin-bottom:6px; }
+.tpRow { display:flex; gap:6px; }
+.tpRow button {
+  flex:1; background:#0b2238; border:1px solid #1e4a6e; border-radius:6px;
+  color:#cfe8ff; padding:6px 4px; font-size:12px; cursor:pointer;
+}
+.tpRow button:hover { background:#124066; border-color:#00e5ff; }
+#btnUpgrade { border-color:#2ee6a6 !important; color:#7dffc9 !important; }
+#btnSell { border-color:#ff8a65 !important; color:#ffab91 !important; }
+
+/* 覆蓋層 */
+#overlayStart, #overlayEnd {
+  position:absolute; inset:0; background:rgba(4,8,16,.92); border-radius:8px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  z-index:20;
+}
+#overlayStart h1, #overlayEnd h1 {
+  font-size:44px; color:#00e5ff; text-shadow:0 0 20px rgba(0,229,255,.6);
+}
+.sub { color:#9fd8ff; font-size:16px; }
+.mapRow { display:flex; gap:24px; }
+.mapBtn {
+  width:220px; padding:22px 16px; background:linear-gradient(160deg,#0b2238,#071426);
+  border:2px solid #2a6ea0; border-radius:12px; color:#cfe8ff; cursor:pointer;
+  display:flex; flex-direction:column; gap:8px; align-items:center;
+}
+.mapBtn:hover { border-color:#00e5ff; box-shadow:0 0 20px rgba(0,229,255,.35); transform:translateY(-2px); }
+.mapT { font-size:20px; font-weight:bold; color:#7fdcff; }
+.mapD { font-size:13px; color:#8fb8d8; }
+#btnRestart {
+  padding:12px 36px; font-size:18px; background:#0a3d5c; border:2px solid #29b6ff;
+  border-radius:8px; color:#9fe6ff; cursor:pointer;
+}
+#btnRestart:hover { background:#126090; }
