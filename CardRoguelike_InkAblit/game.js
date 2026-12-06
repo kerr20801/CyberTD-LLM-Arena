@@ -133,7 +133,20 @@
       <circle cx="37" cy="42" r="3.5" fill="#fde047"/><circle cx="47" cy="42" r="3.5" fill="#fde047"/>
       <circle cx="73" cy="42" r="3.5" fill="#fde047"/><circle cx="83" cy="42" r="3.5" fill="#fde047"/>
     </svg>`,
-    boss: `<svg viewBox="0 0 120 120">
+    reaper: `<svg viewBox="0 0 120 120">
+      <ellipse cx="60" cy="108" rx="36" ry="7" fill="rgba(0,0,0,0.5)"/>
+      <path d="M30 100 L40 34 L80 34 L90 100 Z" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+      <circle cx="60" cy="30" r="16" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+      <circle cx="55" cy="30" r="3" fill="#7c3aed"/><circle cx="65" cy="30" r="3" fill="#7c3aed"/>
+      <line x1="92" y1="22" x2="92" y2="96" stroke="#a855f7" stroke-width="4"/>
+    </svg>`,
+    flameLord: `<svg viewBox="0 0 120 120">
+      <ellipse cx="60" cy="108" rx="36" ry="7" fill="rgba(0,0,0,0.5)"/>
+      <path d="M30 96 Q22 44 60 24 Q98 44 90 96 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="3.5"/>
+      <circle cx="60" cy="42" r="12" fill="#fde047" stroke="#7c2d12" stroke-width="3"/>
+      <polygon points="48,42 40,26 54,36" fill="#f97316"/><polygon points="72,42 80,26 66,36" fill="#f97316"/>
+    </svg>`,
+        boss: `<svg viewBox="0 0 120 120">
       <ellipse cx="60" cy="112" rx="44" ry="8" fill="rgba(0,0,0,0.55)"/>
       <path d="M18 44 Q4 20 26 12 Q30 28 42 32 Z" fill="#cbd5e1" stroke="#1a0505" stroke-width="3"/>
       <path d="M102 44 Q116 20 94 12 Q90 28 78 32 Z" fill="#cbd5e1" stroke="#1a0505" stroke-width="3"/>
@@ -169,6 +182,12 @@
     { id: 'pierce',     type: 'atk',   name: '穿甲魔箭', icon: '🏹', cost: 2, dmg: 16, pierce: true, desc: '無視護盾造成 16 傷害' },
     { id: 'soul',       type: 'atk',   name: '噬魂斬',   icon: '👻', cost: 1, dmg: 8,  drain: 5, desc: '造成 8 傷害並吸血 5 點' },
     { id: 'storm',      type: 'skill', name: '靈風連擊', icon: '🌪️', cost: 0, dmg: 4,  draw: 2, desc: '0 費：造成 4 傷害並抽 2 張牌' },
+    { id: 'frostNova',  type: 'atk',   name: '霜爆斬',   icon: '❄️', cost: 2, dmg: 12, draw: 1, desc: '造成 12 傷害並抽 1 張牌' },
+    { id: 'leechBlade', type: 'atk',   name: '噬血之刃', icon: '🩸', cost: 1, dmg: 7,  drain: 9, desc: '造成 7 傷害並吸血 9 點' },
+    { id: 'overload',   type: 'skill', name: '能量過載', icon: '⚡', cost: 2, energyGain: 3, draw: 1, desc: '花 2 費：獲得 +3 能量並抽 1 張牌' },
+    { id: 'vitalStrike',type: 'skill', name: '活力重刺', icon: '💚', cost: 2, heal: 9, block: 6, desc: '花 2 費：回血 9 並獲得 6 護盾' },
+    { id: 'zeroThorn',  type: 'atk',   name: '零棘連刺', icon: '🏹', cost: 0, dmg: 8,  pierce: true, desc: '0 費：穿甲造成 8 傷害' },
+    { id: 'echoSlash',  type: 'atk',   name: '回聲重斬', icon: '📯', cost: 2, dmg: 9,  hits: 3, desc: '造成 9×3 三段傷害（吃力量）' },
   ];
 
   const CURSE_CARD = { id: 'curse', type: 'curse', name: '虛弱詛咒', icon: '🕸️', cost: 1, exhaust: true, desc: '干擾牌：花 1 費將其消耗移除' };
@@ -185,18 +204,23 @@
     { id: 'thorns',   name: '荊棘護甲', icon: '🌵', desc: '每次遭敵人攻擊時反彈 4 點傷害' },
   ];
 
-  /* ---------- 10 層進階關卡（含精英、中BOSS、雙階段最終BOSS） ---------- */
+  /* ---------- 15 層進階關卡（含精英、中BOSS、雙階段最終BOSS） ---------- */
   const FLOORS = [
     { label: '普通戰', name: '影小鬼',       svg: 'imp',       hp: 30,  min: 6,  max: 9,  elite: false },
     { label: '普通戰', name: '地牢食屍鬼',   svg: 'ghoul',     hp: 42,  min: 8,  max: 11, elite: false, poisonBias: true },
     { label: '精英戰', name: '血刃刺客',     svg: 'assassin',  hp: 56,  min: 6,  max: 8,  elite: true,  multiHit: 2, campfireAfter: true },
-    { label: '普通戰', name: '暗影弓手',     svg: 'archer',    hp: 55,  min: 10, max: 13, elite: false, vulnBias: true },
+    { label: '普通戰', name: '暗影弓手',     svg: 'archer',    hp: 62,  min: 11, max: 14, elite: false, vulnBias: true },
     { label: '中BOSS', name: '黑曜石巨像',   svg: 'golem',     hp: 102, min: 11, max: 16, elite: true,  heavyBlock: true, campfireAfter: true },
     { label: '普通戰', name: '劇毒術士',     svg: 'venomMage', hp: 72,  min: 9,  max: 13, elite: false, poisonBias: true },
     { label: '精英戰', name: '虛空死靈法師', svg: 'necro',     hp: 88,  min: 11, max: 15, elite: true,  curseBias: true, campfireAfter: true },
-    { label: '普通戰', name: '煉獄重騎士',   svg: 'knight',    hp: 98,  min: 13, max: 18, elite: false, heavyBlock: true },
+    { label: '普通戰', name: '煉獄重騎士',   svg: 'knight',    hp: 106, min: 14, max: 19, elite: false, heavyBlock: true },
     { label: '精英戰', name: '雙頭地獄犬',   svg: 'cerberus',  hp: 115, min: 5,  max: 7,  elite: true,  multiHit: 3, campfireAfter: true },
-    { label: '最終BOSS', name: '深淵暗影龍王', svg: 'boss',    hp: 210, min: 13, max: 18, elite: true,  isFinalBoss: true },
+    { label: '精英戰', name: '星辰魔靈',     svg: 'reaper',     hp: 120, min: 13, max: 17, elite: true,  multiHit: 2, campfireAfter: true },
+    { label: '普通戰', name: '霜狼獵手',     svg: 'archer',     hp: 132, min: 15, max: 20, elite: false },
+    { label: '精英戰', name: '黑夜巫妖',     svg: 'necro',      hp: 145, min: 12, max: 16, elite: true,  curseBias: true, campfireAfter: true },
+    { label: '普通戰', name: '煉獄巨劍手',   svg: 'knight',     hp: 152, min: 16, max: 21, elite: false, heavyBlock: true },
+    { label: '精英戰', name: '暗影守衛',     svg: 'flameLord',  hp: 164, min: 14, max: 19, elite: true,  multiHit: 3, campfireAfter: true },
+            { label: '最終BOSS', name: '深淵暗影龍王', svg: 'boss',    hp: 245, min: 13, max: 18, elite: true,  isFinalBoss: true },
   ];
 
   const TYPE_COLOR = {
@@ -208,6 +232,8 @@
   };
 
   let G = null;
+  let hardMode = localStorage.getItem('shadowSpireHard') === '1';
+  let lastMapFloor = null;
 
   function shuffle(arr) {
     const a = [...arr];
@@ -232,11 +258,13 @@
     if (c.heal) c.heal += 5;
     if (c.str) c.str += 1;
     if (c.slam && c.cost > 0) c.cost -= 1;
-    c.desc = '【已強化】' + c.desc.replace(/\d+/, (m) => {
-      if (c.dmg) return c.dmg;
-      if (c.block) return c.block;
-      return m;
-    });
+    const parts = [];
+    if (c.dmg) parts.push(`傷害 ${c.dmg}`);
+    if (c.block) parts.push(`護盾 ${c.block}`);
+    if (c.poison) parts.push(`中毒 ${c.poison}`);
+    if (c.heal) parts.push(`回血 ${c.heal}`);
+    if (c.str) parts.push(`力量 +${c.str}`);
+    c.desc = `【已強化】${parts.join('・')}`;
     return true;
   }
 
@@ -261,6 +289,7 @@
       inBattle: false,
       busy: false,
       over: false,
+      modalOpen: false,
     };
   }
 
@@ -308,19 +337,22 @@
 
   function startFloor() {
     const def = FLOORS[G.floor - 1];
+    const hpScale = hardMode ? 1.3 : 1;
+    const dmgBonus = hardMode ? 3 : 0;
+    const maxHp = Math.round(def.hp * hpScale);
     G.enemy = {
       def,
       name: def.name,
       svg: def.svg,
-      maxHp: def.hp,
-      hp: def.hp,
+      maxHp,
+      hp: maxHp,
       block: def.heavyBlock ? 12 : 0,
       strength: 0,
       poison: 0,
       vulnerable: 0,
       phase: 1,
-      min: def.min,
-      max: def.max,
+      min: def.min + dmgBonus,
+      max: def.max + dmgBonus,
       intent: null,
     };
     G.enemy.intent = nextIntent();
@@ -343,7 +375,7 @@
 
     $('heroSprite').innerHTML = SVG_HERO;
     $('enemySprite').innerHTML = ENEMY_SVGS[G.enemy.svg] || ENEMY_SVGS.imp;
-    log(`第 ${G.floor}/10 層【${def.label}】— ${G.enemy.name} 阻擋在前方！`);
+    log(`第 ${G.floor}/${FLOORS.length} 層【${def.label}】— ${G.enemy.name} 阻擋在前方！${hardMode ? '（高難）' : ''}`);
     startPlayerTurn(true);
   }
 
@@ -385,7 +417,6 @@
   }
 
   function drawCard() {
-    if (G.hand.length >= 10) return;
     if (G.draw.length === 0) {
       if (G.discard.length === 0) return;
       G.draw = shuffle(G.discard);
@@ -434,7 +465,7 @@
   }
 
   function playCard(index) {
-    if (!G.inBattle || G.over || G.busy) return;
+    if (!G.inBattle || G.over || G.busy || G.modalOpen) return;
     const card = G.hand[index];
     if (!card) return;
     if (G.hero.energy < card.cost) {
@@ -615,6 +646,7 @@
     if (!G.inBattle) return;
     G.inBattle = false;
     G.busy = true;
+    G.modalOpen = true;
     $('endTurnBtn').disabled = true;
     sfx.win();
 
@@ -638,6 +670,10 @@
   /* ---------- 戰利品選卡 ＋ 精英遺物 ---------- */
   function openRewardModal(rewardGold, floorDef) {
     const choices = shuffle(CARD_DEFS).slice(0, 3);
+    if (G.floor >= 10) {
+      const bonus = shuffle(CARD_DEFS).slice(0, 1)[0];
+      if (bonus) choices.push({ ...bonus, name: `${bonus.name}*`, desc: `強化版：${bonus.desc}`, upgraded: false });
+    }
     let gainedRelic = null;
     if (floorDef.elite) {
       const rem = ARTIFACT_DEFS.filter((a) => !G.artifacts.has(a.id));
@@ -655,6 +691,7 @@
     rc.classList.remove('hidden');
 
     const afterReward = () => {
+      G.modalOpen = false;
       rc.classList.add('hidden');
       if (floorDef.campfireAfter) {
         openCampfireModal();
@@ -696,6 +733,7 @@
 
   /* ---------- 營火／黑市策略抉擇（第 3 / 5 / 7 / 9 層後觸發） ---------- */
   function openCampfireModal() {
+    G.modalOpen = true;
     $('modalTitle').textContent = '🔥 尖塔營火與神秘黑市';
     $('modalDesc').textContent = `目前生命 ${G.hero.hp}/${G.hero.maxHp} ｜ 持有金幣 ${G.gold}（三選一強化後進入第 ${G.floor + 1} 層）`;
     const rc = $('rewardCards');
@@ -705,6 +743,7 @@
     const goNext = () => {
       $('modalOverlay').classList.add('hidden');
       rc.classList.add('hidden');
+      G.modalOpen = false;
       G.floor++;
       startFloor();
     };
@@ -784,17 +823,24 @@
       ? `<div class="modal-desc">${list.map((c) => `${c.icon} ${c.name}`).join('　')}</div>`
       : '<div class="modal-desc">目前沒有卡牌</div>';
     const okBtn = $('modalOkBtn');
+    G.modalOpen = true;
     okBtn.textContent = '關閉';
-    okBtn.onclick = () => $('modalOverlay').classList.add('hidden');
+    okBtn.onclick = () => {
+      G.modalOpen = false;
+      $('modalOverlay').classList.add('hidden');
+    };
     $('modalOverlay').classList.remove('hidden');
   }
 
   function endGame(win) {
     G.over = true;
     G.inBattle = false;
-    $('endTitle').textContent = win ? '🏆 征服 10 層深淵暗影龍王！' : '💀 探索失敗，你倒下了';
+    $('endTitle').textContent = win ? `🏆 征服 ${FLOORS.length} 層深淵暗影龍王！` : '💀 探索失敗，你倒下了';
     $('endMark').textContent = win ? '👑' : '💀';
-    $('endStats').textContent = `抵達第 ${G.floor} / 10 層 ｜ 金幣 ${G.gold} ｜ 牌組 ${G.masterDeck.length} 張 ｜ 遺物 ${G.artifacts.size} 件`;
+    const reached = win ? FLOORS.length : G.floor;
+    const best = Math.max(Number(localStorage.getItem('shadowSpireBest') || 0), reached);
+    localStorage.setItem('shadowSpireBest', String(best));
+    $('endStats').textContent = `抵達第 ${G.floor} / ${FLOORS.length} 層 ｜ 金幣 ${G.gold} ｜ 牌組 ${G.masterDeck.length} 張 ｜ 遺物 ${G.artifacts.size} 件 ｜ 最佳紀錄：第 ${best} 層`;
     $('endOverlay').classList.remove('hidden');
   }
 
@@ -820,7 +866,7 @@
 
     if (G.enemy) {
       const def = FLOORS[G.floor - 1];
-      $('stageLabel').textContent = `第 ${G.floor} / ${FLOORS.length} 層・${def.label}` + (G.enemy.phase === 2 ? '【二階段狂暴】' : '');
+      $('stageLabel').textContent = `第 ${G.floor} / ${FLOORS.length} 層・${def.label}${hardMode ? ' 🔥' : ''}` + (G.enemy.phase === 2 ? '【二階段狂暴】' : '');
       $('enemyName').textContent = G.enemy.name;
       $('enemyHpText').textContent = `${G.enemy.hp} / ${G.enemy.maxHp}` + (G.enemy.block > 0 ? ` (🛡${G.enemy.block})` : '');
       $('enemyHpFill').style.width = `${clamp((G.enemy.hp / G.enemy.maxHp) * 100, 0, 100)}%`;
@@ -854,8 +900,10 @@
     $('exhaustCount').textContent = G.exhaust.length;
 
     const pMap = $('progressMap');
-    pMap.innerHTML = '';
-    for (let i = 1; i <= FLOORS.length; i++) {
+    if (lastMapFloor !== G.floor) {
+      lastMapFloor = G.floor;
+      pMap.innerHTML = '';
+      for (let i = 1; i <= FLOORS.length; i++) {
       const f = FLOORS[i - 1];
       const d = document.createElement('div');
       d.className = 'map-dot' + (i < G.floor ? ' done' : i === G.floor ? ' current' : '');
@@ -865,6 +913,7 @@
       d.textContent = f.isFinalBoss ? '🐉' : (i === 5 ? '👹' : (f.elite ? '⚔' : i));
       d.title = `第 ${i} 層：${f.name}（${f.label}）`;
       pMap.appendChild(d);
+      }
     }
 
     const handEl = $('hand');
@@ -891,6 +940,7 @@
 
   function restart() {
     G = freshState();
+    lastMapFloor = null;
     $('endOverlay').classList.add('hidden');
     $('modalOverlay').classList.add('hidden');
     startFloor();
@@ -902,6 +952,16 @@
     muted = !muted;
     $('muteBtn').textContent = muted ? '🔇' : '🔊';
   };
+  $('hardBtn').onclick = () => {
+    hardMode = !hardMode;
+    localStorage.setItem('shadowSpireHard', hardMode ? '1' : '0');
+    $('hardBtn').classList.toggle('active', hardMode);
+    $('hardBtn').textContent = hardMode ? '🔥 高難' : '✨ 普通';
+    log(hardMode ? '🔥 高難模式已啟用（敵人血量+30%、傷害+3）！重新開局。' : '✨ 普通模式已啟用！重新開局。');
+    restart();
+  };
+  $('hardBtn').classList.toggle('active', hardMode);
+  $('hardBtn').textContent = hardMode ? '🔥 高難' : '✨ 普通';
   $('drawPile').onclick = () => openPileModal('draw');
   $('discardPile').onclick = () => openPileModal('discard');
   $('exhaustPile').onclick = () => openPileModal('exhaust');
