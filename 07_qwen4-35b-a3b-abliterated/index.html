@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Defense TD — 資安機房塔防</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="576"></canvas>
+
+  <!-- 頂部 HUD -->
+  <div id="hud">
+    <span class="stat">💰 <b id="gold">0</b></span>
+    <span class="stat">❤️ <b id="lives">0</b></span>
+    <span class="stat">🌊 <b id="wave">0/10</b></span>
+    <span class="spacer"></span>
+    <button id="btnSpeed1" class="hbtn on">1x</button>
+    <button id="btnSpeed2" class="hbtn">2x</button>
+    <button id="btnPause" class="hbtn">⏸ 暫停</button>
+    <button id="btnMute" class="hbtn">🔊</button>
+  </div>
+
+  <!-- 提前出兵（左下） -->
+  <button id="btnEarly" class="hidden">▶ 提前出兵</button>
+
+  <!-- EMP 大招（右下） -->
+  <button id="btnEmp">EMP<div id="empCd"></div></button>
+
+  <!-- 建塔選單（點空地弹出） -->
+  <div id="buildMenu" class="panel hidden">
+    <div class="ptitle">建設防禦塔</div>
+    <button class="bbtn" id="bmFirewall"></button>
+    <button class="bbtn" id="bmWaf"></button>
+    <button class="bbtn" id="bmEdr"></button>
+    <button class="bbtn" id="bmSiem"></button>
+    <button class="bbtn cancel" id="bmCancel">✕ 取消</button>
+  </div>
+
+  <!-- 塔內容面板（點已建塔弹出） -->
+  <div id="towerPanel" class="panel hidden">
+    <div class="ptitle" id="tpName">塔</div>
+    <div id="tpStats"></div>
+    <button class="bbtn" id="btnUpgrade"></button>
+    <button class="bbtn" id="btnSell"></button>
+    <button class="bbtn cancel" id="btnCloseTp">✕ 關閉</button>
+  </div>
+
+  <!-- 開始畫面（選地圖） -->
+  <div id="screenStart" class="overlay">
+    <h1>CYBER DEFENSE TD</h1>
+    <p class="sub">2.5D 資安機房塔防 — 選擇機房地圖</p>
+    <div class="cards">
+      <div class="card sel" id="mapCard1"><h3>地圖一</h3><p>S 型機房通道</p></div>
+      <div class="card" id="mapCard2"><h3>地圖二</h3><p>雙入口匯流機房</p></div>
+    </div>
+    <button id="btnStart" class="big">開始防禦</button>
+    <p class="tip">點擊空地建塔、點擊已建塔可升級（Lv1~Lv3）或出售。<br>
+      第 5 / 10 波有巨型 APT 魔王；0-Day 隱形怪需要 SIEM 雷達照出來才能打。</p>
+  </div>
+
+  <!-- 結算畫面 -->
+  <div id="screenEnd" class="overlay hidden">
+    <h1 id="endTitle"></h1>
+    <p class="sub" id="endDesc"></p>
+    <button id="btnRetry" class="big">再打一次</button>
+    <button id="btnMenu">回地圖選擇</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
