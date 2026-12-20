@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Defense TD｜資安機房塔防</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="topbar">
+    <span class="logo">🛡 CYBER DEFENSE <b>TD</b></span>
+    <span class="stat">💰 <b id="ui-gold">0</b></span>
+    <span class="stat">❤️ 核心 <b id="ui-lives">20</b></span>
+    <span class="stat">🌊 波次 <b id="ui-wave">0/10</b></span>
+    <span class="stat dim" id="ui-map"></span>
+    <span class="spacer"></span>
+    <button id="btn-speed1" class="tbtn active">1x</button>
+    <button id="btn-speed2" class="tbtn">2x</button>
+    <button id="btn-pause" class="tbtn">⏸ 暫停</button>
+    <button id="btn-mute" class="tbtn">🔊</button>
+  </div>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <!-- 建塔選單 -->
+    <div id="build-menu" class="panel hidden">
+      <div class="panel-title">🛠 部署防禦塔</div>
+      <button class="build-btn" data-type="firewall"><i style="background:#6fd6ff"></i>防火牆塔<span class="cost">$80</span></button>
+      <button class="build-btn" data-type="waf"><i style="background:#22e9e0"></i>WAF 雷射塔<span class="cost">$120</span></button>
+      <button class="build-btn" data-type="edr"><i style="background:#ff7a45"></i>EDR 飛彈塔<span class="cost">$160</span></button>
+      <button class="build-btn" data-type="siem"><i style="background:#b06cff"></i>SIEM 雷達塔<span class="cost">$100</span></button>
+      <div class="panel-tip">範圍減速 / 高射速點射 / 遠程 AOE / 加速+反隱形</div>
+    </div>
+
+    <!-- 升級 / 出售選單 -->
+    <div id="tower-menu" class="panel hidden">
+      <div class="panel-title" id="tm-name">防禦塔</div>
+      <div id="tm-info"></div>
+      <button id="tm-upgrade" class="act-btn up">⬆ 升級</button>
+      <button id="tm-sell" class="act-btn sell">💰 出售</button>
+    </div>
+
+    <!-- 大招：EMP -->
+    <button id="emp-btn" title="EMP 全網冷凍炸彈：全場敵人定身 3 秒並造成範圍傷害">
+      ⚡EMP<div id="emp-cd"></div>
+    </button>
+
+    <!-- 提前出兵 -->
+    <button id="next-wave-btn" class="hidden"></button>
+
+    <!-- 覆蓋層：主選單 / 結算 -->
+    <div id="overlay">
+      <div id="ov-card">
+        <h1 id="ov-title">CYBER DEFENSE TD</h1>
+        <p id="ov-sub">選擇機房地圖，開始防御</p>
+        <div id="ov-maps">
+          <button class="map-btn" id="map-btn-0">
+            <span class="map-ico">🌀</span>
+            <b>地圖一</b>
+            <small>S 型機房通道<br>經典單入口動線</small>
+          </button>
+          <button class="map-btn" id="map-btn-1">
+            <span class="map-ico">🔀</span>
+            <b>地圖二</b>
+            <small>雙入口匯流機房<br>注意兩路夾擊</small>
+          </button>
+        </div>
+        <button id="ov-retry" class="hidden">🔄 重玩此地圖</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hint">
+    點擊空地部署防禦塔 ・ 點擊已建塔可升級（Lv1~3）或出售 ・
+    波次間可「提前出兵」賺額外金幣 ・ <b>0-Day 隱形怪</b>只有進入 SIEM 雷達範圍或 EMP 現形後才受攻擊 ・
+    快捷鍵：空白鍵=暫停、1/2=速度、E=EMP、Esc=關閉選單
+  </div>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>
