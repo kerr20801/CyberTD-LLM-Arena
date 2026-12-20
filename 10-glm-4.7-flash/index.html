@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Defense TD - 資安機房塔防</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 左側地圖選擇 -->
+        <div id="left-panel">
+            <h2>地圖選擇</h2>
+            <button id="map1-btn" class="map-btn active">地圖一：經典 S 型通道</button>
+            <button id="map2-btn" class="map-btn">地圖二：雙入口匯流機房</button>
+            <button id="start-btn" class="start-btn">開始遊戲</button>
+        </div>
+
+        <!-- 主遊戲區域 -->
+        <div id="game-area">
+            <!-- 右上角控制面板 -->
+            <div id="top-bar">
+                <div class="gold-display">💰 金幣: <span id="gold-display">1000</span></div>
+                <div class="wave-display">🌊 波次: <span id="wave-display">0</span>/10</div>
+                <div class="speed-controls">
+                    <button id="speed-1x" class="speed-btn active">1x</button>
+                    <button id="speed-2x" class="speed-btn">2x</button>
+                    <button id="pause-btn" class="pause-btn">暫停</button>
+                </div>
+                <button id="mute-btn" class="sound-btn">🔊 聲音</button>
+            </div>
+
+            <!-- 塔防畫布 -->
+            <div id="canvas-wrapper">
+                <canvas id="game-canvas" width="800" height="600"></canvas>
+                <div id="tooltip"></div>
+            </div>
+
+            <!-- 塔選擇面板 -->
+            <div id="tower-menu">
+                <h3>防禦塔選擇</h3>
+                <div class="tower-slot" data-tower="firewall">
+                    <div class="tower-icon" id="firewall-icon"></div>
+                    <div class="tower-info">
+                        <div class="tower-name">防火牆塔</div>
+                        <div class="tower-cost">💰 <span id="firewall-cost">150</span></div>
+                        <div class="tower-desc">範圍減速 | 持續傷害</div>
+                    </div>
+                </div>
+                <div class="tower-slot" data-tower="waf">
+                    <div class="tower-icon" id="waf-icon"></div>
+                    <div class="tower-info">
+                        <div class="tower-name">WAF 雷射塔</div>
+                        <div class="tower-cost">💰 <span id="waf-cost">200</span></div>
+                        <div class="tower-desc">高射速單體 | 暴擊</div>
+                    </div>
+                </div>
+                <div class="tower-slot" data-tower="edr">
+                    <div class="tower-icon" id="edr-icon"></div>
+                    <div class="tower-info">
+                        <div class="tower-name">EDR 飛彈塔</div>
+                        <div class="tower-cost">💰 <span id="edr-cost">300</span></div>
+                        <div class="tower-desc">遠程 AOE 爆炸</div>
+                    </div>
+                </div>
+                <div class="tower-slot" data-tower="siem">
+                    <div class="tower-icon" id="siem-icon"></div>
+                    <div class="tower-info">
+                        <div class="tower-name">SIEM 雷達塔</div>
+                        <div class="tower-cost">💰 <span id="siem-cost">400</span></div>
+                        <div class="tower-desc">強化射速 | 反隱形</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMP 大招 -->
+            <div id="emp-container">
+                <div class="emp-btn" id="emp-btn">
+                    <div class="emp-icon">⚡</div>
+                    <div class="emp-label">EMP 冷凍炸彈</div>
+                    <div class="emp-cooldown" id="emp-cooldown">CD: <span id="emp-timer">60</span>s</div>
+                </div>
+            </div>
+
+            <!-- 底部控制 -->
+            <div id="bottom-bar">
+                <button id="advance-wave" class="wave-btn">提前出兵 (💰 +100)</button>
+                <div class="game-status">
+                    <span>生命值: <span id="lives-display">20</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 遊戲結束畫面 -->
+        <div id="game-over" class="hidden">
+            <div class="game-over-content">
+                <h2 id="game-over-title">遊戲結束</h2>
+                <p id="game-over-msg"></p>
+                <button id="restart-btn" class="restart-btn">重新開始</button>
+                <button id="next-level-btn" class="next-btn hidden">下一關</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
