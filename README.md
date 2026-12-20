@@ -14,6 +14,8 @@
 | 04 | `04_qwen3.8-flash-next/` | `Qwen3.8-Flash-Next` (`IQ2_XS`, 180B MoE) | 原廠 2-bit GGUF | RTX 4070 12G + 64GB RAM + Strata + Pi | 64.3 KB | ✅ (修 1 輪) | 🏆 **細節最細膩、整體綜合目前第一**（畫面風格略遜 02 Inkling） |
 | 05 | `05_qwen3.8-flash-next/` | `qwen3.8-flash-next` (DGX GB10 × 2) | 雙節點 vLLM (關思考) | DGX Spark GB10 × 2 (TP=2, 128K) + Pi | 60.9 KB | ✅ | ✨ **地圖較精巧但畫面細節最細膩、整體表現極佳** |
 | 06 | `06_qwen4-35b-a3b/` | `Qwen4-35B-A3B` (`UD-Q4_K_XL`, 36.2GB) | Qwen4 35B MoE (思考) | RTX 3060 Ti 8G + llama-server + Pi | 47.9 KB | ✅ | ⚡ **8G 單卡新霸主！微幅勝過 02 Inkling 去審版**（小缺點：塔外觀較相似） |
+| 07 | `07_qwen4-35b-a3b-abliterated/` | `Qwen4-35B-A3B-abliterated-Mix-33G` (30.8GB) | 去審查版 35B MoE | RTX 3060 Ti 8G + llama-server 128K + Pi | 56.0 KB | ✅ | 🔥 **8G 單卡最強！超越 06 官方版，主動寫 Headless 模擬全過** |
+| 08 | `08-Devstral-Small-2-24B/` | `Devstral-Small-2-24B` (`UD-IQ3_XXS`, 8.76GB) | SWE 工程特化 24B Dense | RTX 4070 12G (`-ngl 99`) + llama-server + Pi | 31.1 KB | ✅ | ❌ **完全沒法玩**（再次證明工程／運維能力強不適用從零寫遊戲） |
 
 ---
 

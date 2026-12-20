@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Defense TD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="ui">
+            <div id="sidebar">
+                <div id="tower-menu" class="menu">
+                    <h3>防禦塔</h3>
+                    <button id="btn-firewall" class="tower-btn" data-type="firewall">防火牆塔 (冰藍)</button>
+                    <button id="btn-waf" class="tower-btn" data-type="waf">WAF 雷射塔 (青色)</button>
+                    <button id="btn-edr" class="tower-btn" data-type="edr">EDR 飛彈塔 (橘紅)</button>
+                    <button id="btn-siem" class="tower-btn" data-type="siem">SIEM 雷達塔 (紫色)</button>
+                </div>
+                <div id="emp-button" class="menu">
+                    <button id="btn-emp" class="emp-btn">EMP 炸彈</button>
+                    <div id="emp-cooldown"></div>
+                </div>
+                <div id="game-controls">
+                    <button id="btn-pause">暫停</button>
+                    <button id="btn-speed-1x">1x</button>
+                    <button id="btn-speed-2x">2x</button>
+                    <button id="btn-mute">靜音</button>
+                </div>
+            </div>
+            <div id="top-ui">
+                <div id="money">金幣: <span id="money-value">1000</span></div>
+                <div id="wave-info">波次: <span id="wave-value">1</span>/10</div>
+                <div id="health">生命: <span id="health-value">20</span></div>
+            </div>
+        </div>
+        <div id="map-select">
+            <button id="map-1">地圖一 (S型通道)</button>
+            <button id="map-2">地圖二 (雙入口)</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
