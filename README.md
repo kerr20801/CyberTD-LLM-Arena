@@ -18,6 +18,7 @@
 | 08 | `08-Devstral-Small-2-24B/` | `Devstral-Small-2-24B` (`UD-IQ3_XXS`, 8.76GB) | SWE 工程特化 24B Dense | RTX 4070 12G (`-ngl 99`) + llama-server + Pi | 31.1 KB | ✅ | ❌ **完全沒法玩**（再次證明工程／運維能力強不適用從零寫遊戲） |
 | 09 | `09-qwen4-35b-a3b/` | `Qwen4-35B-A3B-Balanced` (+PLE-Q8 +MTP) | Qwen4 35B MoE (Strata) | RTX 4070 12G + 64GB RAM + Strata + Pi | 54.6 KB | ✅ | ✨ **射程範圍掃描表現最佳、玩法與整體效果很不錯！** |
 | 10 | `10-glm-4.7-flash/` | `GLM-4.7-Flash` (`UD-Q4_K_XL`, 16.32GB) | 30B MoE (`deepseek2`) | RTX 4070 12G + 64GB RAM + llama-server + Pi | 52.0 KB | ✅ | ❌ **目前最差之一（連防禦塔都不能蓋，語法過關但互動失效）** |
+| 11 | `11-nemochonk-nano-95b-a7b-ultra/` | `NemoChonk-Nano-95B-A7B-Ultra` (50.7GB) | Mistral 5 × NVIDIA 95B MoE (6.7B Active) | RTX 4070 12G + 64GB RAM + Strata 0.2.36 + Pi | 71.6 KB | ✅ | ⚡ **40 tok/s 且主動寫 Playwright E2E 自測全過！能順暢遊玩，但初始錢給太多偏簡單、畫面不夠細** |
 
 ---
 

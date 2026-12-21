@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Defense TD｜資安機房塔防</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="gameShell">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="2.5D 資安機房塔防遊戲畫面"></canvas>
+
+      <div id="hud">
+        <header id="topbar">
+          <div class="brand-block">
+            <div class="brand-mark">CD</div>
+            <div>
+              <div class="brand-title">CYBER DEFENSE</div>
+              <div class="brand-subtitle">資安機房塔防</div>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-chip"><span>波次</span><strong id="waveLabel">0 / 10</strong></div>
+            <div class="stat-chip money"><span>資金</span><strong id="moneyLabel">$1100</strong></div>
+            <div class="stat-chip lives"><span>防線</span><strong id="livesLabel">20</strong></div>
+          </div>
+          <div class="top-controls">
+            <button id="speedBtn" class="hud-button" type="button" title="切換遊戲速度">1×</button>
+            <button id="pauseBtn" class="hud-button" type="button" title="暫停或繼續">暫停</button>
+            <button id="muteBtn" class="hud-button" type="button" title="開關音效">音效：開</button>
+            <button id="helpBtn" class="hud-button icon-button" type="button" title="玩法說明">?</button>
+          </div>
+        </header>
+
+        <div id="mapBadge"><span class="live-dot"></span><span id="mapName">經典 S 型機房通道</span></div>
+        <div id="waveBanner" class="hidden"></div>
+
+        <section id="buildMenu" class="panel hidden" aria-label="建塔選單">
+          <div class="panel-heading">
+            <strong id="buildTitle">選擇防禦塔</strong>
+            <button id="closeBuildBtn" class="close-button" type="button" aria-label="關閉">×</button>
+          </div>
+          <div id="buildOptions" class="build-options">
+            <button class="build-option" data-tower="firewall" type="button">
+              <span class="tower-swatch firewall"></span><span><b>防火牆塔</b><small>冰藍 · 範圍減速 + 持續低傷</small></span><em>$140</em>
+            </button>
+            <button class="build-option" data-tower="waf" type="button">
+              <span class="tower-swatch waf"></span><span><b>WAF 雷射塔</b><small>青色 · 高射速單點 + 暴擊</small></span><em>$110</em>
+            </button>
+            <button class="build-option" data-tower="edr" type="button">
+              <span class="tower-swatch edr"></span><span><b>EDR 飛彈塔</b><small>橘紅 · 遠程範圍爆炸 AOE</small></span><em>$180</em>
+            </button>
+            <button class="build-option" data-tower="siem" type="button">
+              <span class="tower-swatch siem"></span><span><b>SIEM 雷達塔</b><small>紫色 · 攻速強化 + 反隱形</small></span><em>$160</em>
+            </button>
+          </div>
+          <div id="towerDetails" class="hidden">
+            <div id="towerLevel" class="tower-level">Lv.1</div>
+            <div id="towerStats" class="tower-stats"></div>
+            <div class="panel-actions">
+              <button id="upgradeTowerBtn" type="button">升級</button>
+              <button id="sellTowerBtn" class="sell-button" type="button">出售</button>
+            </div>
+          </div>
+          <p class="panel-hint">點擊空地建塔 · 點擊塔可升級或出售</p>
+        </section>
+
+        <div id="bottomBar">
+          <div class="wave-control">
+            <button id="startWaveBtn" type="button">開始第 1 波</button>
+            <div id="waveTip">建好防線後，按按鈕出兵</div>
+          </div>
+          <button id="empBtn" type="button">
+            <span class="emp-icon">ϟ</span>
+            <span class="emp-copy"><b>EMP 全網冷凍炸彈</b><small id="empHint">點擊後，在地圖指定範圍</small></span>
+            <span id="empCooldown">就緒</span>
+          </button>
+        </div>
+        <div id="toast" class="hidden"></div>
+      </div>
+
+      <section id="mapSelect" class="overlay">
+        <div class="overlay-card map-card">
+          <div class="eyebrow">SECURE THE SERVER ROOM</div>
+          <h1>Cyber Defense <span>TD</span></h1>
+          <p class="lead">2.5D 俯視角資安機房塔防<br>選擇一個機房通道，開始你的防禦部署。</p>
+          <div class="map-choices">
+            <button id="classicMapBtn" class="map-choice" type="button">
+              <span class="map-number">01</span>
+              <span class="map-visual classic-visual"><i></i><i></i><i></i></span>
+              <b>經典 S 型機房通道</b>
+              <small>單一長航線 · 適合範圍與連鎖火力</small>
+              <em>開始防禦 →</em>
+            </button>
+            <button id="dualMapBtn" class="map-choice" type="button">
+              <span class="map-number">02</span>
+              <span class="map-visual dual-visual"><i></i><i></i><i></i></span>
+              <b>雙入口匯流機房</b>
+              <small>雙航線匯流 · 更考驗部署與大招時機</small>
+              <em>開始防禦 →</em>
+            </button>
+          </div>
+          <div class="quick-rules"><span>4 種防禦塔</span><span>10 波關卡</span><span>2 種地圖</span><span>EMP 主動大招</span></div>
+        </div>
+      </section>
+
+      <section id="helpPanel" class="overlay hidden">
+        <div class="overlay-card help-card">
+          <div class="panel-heading"><strong>防禦手冊</strong><button id="closeHelpBtn" class="close-button" type="button">×</button></div>
+          <div class="help-grid">
+            <div><b>01／部署</b><p>點擊空地選單建塔。點擊已建塔可升級至 Lv.3，或出售收回部分資金。</p></div>
+            <div><b>02／火力</b><p>防火牆減速、WAF 高爆擊、EDR 範圍爆炸；SIEM 會強化附近攻速並照出 0-Day 隱形怪。</p></div>
+            <div><b>03／波次</b><p>每關 10 波。第 5、10 波會出現巨型 APT 魔王。戰鬥中按「提前出兵」可額外獲取資金。</p></div>
+            <div><b>04／EMP</b><p>點右下角 EMP，再點擊地圖。全場敵人定身 3 秒，指定範圍同時造成傷害。</p></div>
+          </div>
+          <p class="help-foot">快捷鍵：Space 暫停／繼續 · Esc 取消 EMP 或關閉選單</p>
+        </div>
+      </section>
+
+      <section id="gameOver" class="overlay hidden">
+        <div class="overlay-card result-card">
+          <div id="resultEyebrow" class="eyebrow">DEFENSE REPORT</div>
+          <h2 id="resultTitle">防線失守</h2>
+          <p id="resultStats"></p>
+          <div class="result-actions">
+            <button id="restartBtn" type="button">重新防禦</button>
+            <button id="menuBtn" class="secondary-button" type="button">選擇地圖</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
