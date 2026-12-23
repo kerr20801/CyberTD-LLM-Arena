@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Defense TD — 資安機房塔防</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <h1>Cyber Defense TD <span>資安機房塔防</span></h1>
+  <p>2.5D 俯視角 · 10 波防禦 · 雙地圖 · EMP 大招</p>
+</header>
+
+<div class="layout">
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="960" height="600"></canvas>
+    <div id="overlay" class="overlay">
+      <div class="overlay-box">
+        <h2 id="overlayTitle">Cyber Defense TD</h2>
+        <p id="overlayText">選擇地圖後開始遊戲：點擊防禦塔卡片，再點空地建塔；點擊已建塔可升級或出售。守住機房，別讓病毒走到出口！</p>
+        <button id="overlayBtn" class="btn primary">開始遊戲</button>
+      </div>
+    </div>
+    <div id="statusText" class="status">等待開始…</div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="panel">
+      <label for="mapSelect">地圖選擇</label>
+      <select id="mapSelect">
+        <option value="map1">地圖一：經典 S 型機房通道</option>
+        <option value="map2">地圖二：雙入口匯流機房</option>
+      </select>
+    </div>
+
+    <div class="stats">
+      <div>金幣 <span id="goldDisplay">350</span></div>
+      <div>防禦值 <span id="livesDisplay">20</span></div>
+      <div>波次 <span id="waveDisplay">0 / 10</span></div>
+      <div>得分 <span id="scoreDisplay">0</span></div>
+    </div>
+
+    <h3>防禦塔（先選卡片，再點空地）</h3>
+    <div class="tower-cards">
+      <button id="btn-firewall" class="tower-card firewall" data-type="firewall">
+        <strong>防火牆塔</strong><span>冰藍 · 範圍減速 + 持續傷害</span><span class="cost">80 金幣</span>
+      </button>
+      <button id="btn-waf" class="tower-card waf" data-type="waf">
+        <strong>WAF 雷射塔</strong><span>青色 · 高射速單體 + 高暴擊</span><span class="cost">100 金幣</span>
+      </button>
+      <button id="btn-edr" class="tower-card edr" data-type="edr">
+        <strong>EDR 飛彈塔</strong><span>橘紅 · 遠程 AOE 爆炸</span><span class="cost">150 金幣</span>
+      </button>
+      <button id="btn-siem" class="tower-card siem" data-type="siem">
+        <strong>SIEM 雷達塔</strong><span>紫色 · 周圍攻速強化 + 反隱形</span><span class="cost">120 金幣</span>
+      </button>
+    </div>
+
+    <div class="panel">
+      <p id="selectedInfo">尚未選擇防禦塔。先選上方卡片，再點擊地圖空地建塔。</p>
+      <div class="row">
+        <button id="upgradeBtn" class="btn" disabled>升級</button>
+        <button id="sellBtn" class="btn" disabled>出售</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="startWaveBtn" class="btn primary">提前出兵 · Wave 1（+20 金幣）</button>
+      <button id="speedBtn" class="btn">速度：1x</button>
+      <button id="pauseBtn" class="btn">暫停</button>
+      <button id="muteBtn" class="btn">音效：開</button>
+      <button id="empBtn" class="btn danger">EMP 全網冷凍炸彈（冷卻 20 秒）</button>
+    </div>
+
+    <p class="hint">敵人：爬蟲（快） · 勒索重裝兵（高血高甲） · 0-Day 隱形怪（需 SIEM 照出） · 第 5 / 10 波 APT 魔王。</p>
+  </aside>
+</div>
+
+<footer>點擊空地建塔 · 點擊已建塔升級 / 出售 · 波次間按「提前出兵」領獎勵 · 右下角 EMP 凍結全場 3 秒。</footer>
+<script src="game.js"></script>
+</body>
+</html>
